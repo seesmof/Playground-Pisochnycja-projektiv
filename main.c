@@ -2,19 +2,10 @@
 
 int main()
 {
-  long firstNumber;
-  printf("Enter a number: ");
-  scanf("%d", &firstNumber);
-
-  long secondNumber;
-  printf("Enter a second number: ");
-  scanf("%d", &secondNumber);
-
-  char action;
-  printf("Enter an action (* or / or + or -): ");
-  scanf("%c", &action);
-
-  printf("%c", action);
-
+  int a = 0;
+  char greeting[3] = {'H', 'i', '\0'};
+  char greeting_string[] = "Hi";
+  char *greetingMessage = "Hi";
+  printf("%s", greeting);
   return 0;
 }
