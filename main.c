@@ -12,7 +12,7 @@ int main()
 
   char symbol;
   printf("Enter an action: ");
-  scanf("%c", &symbol);
+  scanf(" %c", &symbol);
 
   long result;
   switch (symbol)
