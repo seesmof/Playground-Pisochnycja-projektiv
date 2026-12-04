@@ -1,16 +1,20 @@
 #include <stdio.h>
-#include <stdbool.h>
 
-int main() {
-  int a = 1;
-  unsigned int b = 2;
-  char c = 'a';
-  short d = 3;
-  long e = 2026;
-  float f = 0.1f;
-  double g = 0.3;
-  bool h = false;
-  printf("This statement is %d", h);
+int main()
+{
+  long firstNumber;
+  printf("Enter a number: ");
+  scanf("%d", &firstNumber);
+
+  long secondNumber;
+  printf("Enter a second number: ");
+  scanf("%d", &secondNumber);
+
+  char action;
+  printf("Enter an action (* or / or + or -): ");
+  scanf("%c", &action);
+
+  printf("%c", action);
 
   return 0;
 }
