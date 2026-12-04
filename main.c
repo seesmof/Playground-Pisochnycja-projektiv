@@ -2,25 +2,42 @@
 
 int main()
 {
-  int input = 0;
-  printf("Please provide a number: ");
-  scanf("%d", &input);
+  long firstNumber;
+  printf("Enter your first number: ");
+  scanf("%d", &firstNumber);
 
-  switch (input)
+  long secondNumber;
+  printf("Enter your second number: ");
+  scanf("%d", &secondNumber);
+
+  char symbol;
+  printf("Enter an action: ");
+  scanf("%c", &symbol);
+
+  long result;
+  switch (symbol)
   {
-  case 1:
-    printf("It's a one\n");
+  case '+':
+    result = firstNumber + secondNumber;
     break;
-  case 2:
-    printf("It's a two\n");
+  case '-':
+    result = firstNumber - secondNumber;
     break;
-  case 3:
-    printf("It's a three\n");
+  case '/':
+    if (secondNumber == 0)
+      printf("Cannot divide by zero");
+    else
+    {
+      result = firstNumber / secondNumber;
+    }
+    break;
+  case '*':
+    result = firstNumber * secondNumber;
     break;
   default:
-    printf("It's something else\n");
     break;
   }
+  printf("The result is: %d", result);
 
   return 0;
 }
