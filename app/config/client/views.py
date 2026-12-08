@@ -11,6 +11,7 @@ def index(request: HttpRequest):
 
 def read_lands(request: HttpRequest):
     lands = Land.objects.all()
+
     context = {
         "lands": lands,
     }
@@ -25,3 +26,18 @@ def create_land(request: HttpRequest):
 
     context = {"form": form}
     return render(request, "client/create_land.html", context)
+
+
+def update_land(request: HttpRequest, id: int):
+    land = Land.objects.get(pk=id)
+
+    if request.method == "POST":
+        form = CreateLandForm(request.POST, instance=land)
+        if form.is_valid():
+            form.save()
+            return redirect("read_lands")
+    else:
+        form = CreateLandForm(instance=land)
+
+    context = {"form": form, "land": land}
+    return render(request, "client/update_land.html", context)

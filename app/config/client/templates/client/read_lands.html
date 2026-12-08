@@ -22,7 +22,7 @@
         <td>{{ land.name }}</td>
         <td>{{ land.size }}</td>
         <td>
-          {% comment %} <a href="{% url "update_land" id=land.id %}">Змінити</a><br /> {% endcomment %}
+          <a href="{% url "update_land" id=land.id %}">Змінити</a><br />
           {% comment %} <a href="{% url "delete_land" id=land.id %}">Видалити</a><br /> {% endcomment %}
         </td>
       </tr>

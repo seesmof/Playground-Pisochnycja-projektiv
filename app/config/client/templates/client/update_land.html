@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}
+Редагувати поле "{{ land.name }}"
+{% endblock %}
+
+{% block content %}
+<h1>Редагувати поле "{{ land.name }}"</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Оновити поле</button>
+</form>
+{% endblock %}
