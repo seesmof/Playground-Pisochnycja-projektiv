@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}
+Нове поле
+{% endblock %}
+
+{% block content %}
+<h1>Нове поле</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Додати поле</button>
+</form>
+{% endblock %}
