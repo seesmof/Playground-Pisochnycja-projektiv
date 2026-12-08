@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+🪧 Поля
+{% endblock %}
+
+{% block content %}
+<h1>🪧 Поля</h1>
+{% comment %} <a href="{% url "add_land" %}">Додати поле</a> {% endcomment %}
+
+<table>
+  <thead>
+    <tr>
+      <th>Назва (або мітка)</th>
+      <th>Величина (у гектарах)</th>
+      <th>Дії</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for land in lands %}
+      <tr>
+        <td>{{ land.name }}</td>
+        <td>{{ land.size }}</td>
+        <td>
+          {% comment %} <a href="{% url "update_land" id=land.id %}">Змінити</a><br /> {% endcomment %}
+          {% comment %} <a href="{% url "delete_land" id=land.id %}">Видалити</a><br /> {% endcomment %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
