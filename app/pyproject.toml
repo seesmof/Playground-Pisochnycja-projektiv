@@ -5,7 +5,5 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "nicegui>=4.1.0",
-    "streamlit>=1.68.0",
-    "tortoise-orm>=1.1.9",
+    "django>=6.1.4",
 ]
