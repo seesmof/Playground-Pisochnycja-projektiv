@@ -6,7 +6,7 @@ from .forms import CreateLandForm
 
 
 def index(request: HttpRequest):
-    return JsonResponse({"data": "Jesus is LORD"})
+    return render(request, "client/index.html", {})
 
 
 def read_lands(request: HttpRequest):

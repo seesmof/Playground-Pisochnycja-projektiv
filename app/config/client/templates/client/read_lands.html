@@ -5,12 +5,14 @@
 {% endblock %}
 
 {% block content %}
+<a style="margin-top: 1rem;" href="{% url "index" %}">На базу</a>
 <h1>🪧 Поля</h1>
 <a href="{% url "create_land" %}">Додати поле</a>
 
 <table>
   <thead>
     <tr>
+      <th>№</th>
       <th>Назва (або мітка)</th>
       <th>Величина (у гектарах)</th>
       <th>Дії</th>
@@ -19,6 +21,7 @@
   <tbody>
     {% for land in lands %}
       <tr>
+        <td>{{ land.id }}</td>
         <td>{{ land.name }}</td>
         <td>{{ land.size }}</td>
         <td>
