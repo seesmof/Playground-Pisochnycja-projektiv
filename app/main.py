@@ -1,8 +1,5 @@
 from pymongo import MongoClient
 
-# client = MongoClient(
-#     "mongodb+srv://seesmwork_db_user:TT9jyLswTeUYaC7Z@maincluster.nnbdwyx.mongodb.net"
-# )
 client = MongoClient("mongodb://localhost:27017/")
 database = client.get_database("clicks")
 test_collection = database.get_collection("test")
