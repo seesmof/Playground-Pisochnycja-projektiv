@@ -5,5 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "pymongo[srv]>=4.20.3",
+    "plotly>=7.2.0",
+    "statsmodels>=0.15.0",
+    "streamlit>=1.68.0",
 ]
