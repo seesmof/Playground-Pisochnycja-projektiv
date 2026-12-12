@@ -22,7 +22,7 @@ def load_history(city: str) -> pd.DataFrame:
 
 @st.cache_data(ttl=600, show_spinner=False)
 def run_sarima(series: pd.Series, horizon: int) -> pd.Series:
-    train = series.astype(float).iloc[-720:]
+    train = series.astype(float).iloc[-720:].asfreq("h")
     fitted = SARIMAX(
         train,
         order=(1, 1, 0),
@@ -30,10 +30,7 @@ def run_sarima(series: pd.Series, horizon: int) -> pd.Series:
         enforce_stationarity=False,
         enforce_invertibility=False,
     ).fit(disp=False, maxiter=50)
-    idx = pd.date_range(
-        train.index[-1] + pd.Timedelta(hours=1), periods=horizon, freq="h"
-    )
-    return pd.Series(fitted.forecast(steps=horizon).values, index=idx)
+    return fitted.forecast(steps=horizon)
 
 
 with st.sidebar:
