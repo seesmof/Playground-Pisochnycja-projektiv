@@ -1,16 +1,11 @@
+"use clinet";
+
 export default function IndexPage() {
   return (
-    <div className="bg-sky-50 min-h-screen">
+    <div className="min-h-screen bg-sky-50">
       <div className="mx-auto max-w-3xl p-3">
-        <div className="bg-white rounded-md outline-sky-300 p-3">
-          <form className="flex gap-3">
-            <input
-              type="text"
-              className="input flex-1"
-              placeholder="Введіть ім'я користувача аби додати його до списку..."
-            />
-            <button className="btn">Додати</button>
-          </form>
+        <div className="bg-white p-3 rounded-md">
+          <h1>Jesus is KING</h1>
         </div>
       </div>
     </div>
