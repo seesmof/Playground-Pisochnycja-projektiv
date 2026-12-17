@@ -2,7 +2,7 @@
 
 import { randomUUID } from "crypto";
 import Link from "next/link";
-import { useState } from "react";
+import React, { useState } from "react";
 
 export type TodoStatus = "todo" | "doing" | "done";
 
@@ -32,12 +32,15 @@ const initialTodos: Todo[] = [
 
 export default function IndexPage() {
   const [todos, setTodos] = useState<Todo[]>(initialTodos);
+  const [input, setInput] = useState<string>("");
+
+  const handleNewTodo = (e: React.FormEvent) => {
+    e.preventDefault();
+    createNewTodo(input);
+  };
 
   const createNewTodo = (content: string) => {
-    setTodos([
-      ...todos,
-      { id: randomUUID(), content: content, status: "todo" },
-    ]);
+    setTodos([...todos, { id: randomUUID, content: content, status: "todo" }]);
   };
 
   const updateTodo = (id: string, todo: Todo) => {
@@ -64,8 +67,16 @@ export default function IndexPage() {
       <div className="mx-auto max-w-3xl p-3">
         <div className="bg-white p-5 rounded-md">
           <h1 className="font-bold text-2xl mb-3">This is a todo tracker</h1>
-          <p className="mb-7 text-gray-700">Enter a new todo below to add it</p>
+          <p className="text-gray-700">Enter a new todo below to add it</p>
 
+          <form className="flex gap-3 my-7" onSubmit={handleNewTodo}>
+            <input
+              type="text"
+              className="input flex-1"
+              placeholder="Enter the content of a task you need to complete..."
+            />
+            <button className="btn">Add</button>
+          </form>
           <table className="table">
             <thead>
               <tr>
