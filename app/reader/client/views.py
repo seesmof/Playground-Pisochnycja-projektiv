@@ -5,8 +5,9 @@ from .consts import book_number_to_name, book_number_to_number_of_chapters
 
 
 def index(request: HttpRequest) -> HttpResponse:
-    books = book_number_to_name.keys()
-    print(books)
+    books = [
+        {"number": number, "name": name} for number, name in book_number_to_name.items()
+    ]
     return render(request, template_name="client/index.html", context={"books": books})
 
 

@@ -8,5 +8,11 @@
   <body>
     <h1>Свята Біблія</h1>
     <em>(в перекладі Пантелеймова Куліша та товарищів)</em>
+
+    <ul>
+      {% for book in books %}
+        <li><a href="{% url "book" book_number=book.number %}">{{ book.name }}</a></li>
+      {% endfor %}
+    </ul>
   </body>
 </html>
