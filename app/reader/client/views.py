@@ -18,8 +18,10 @@ def book(request: HttpRequest, book_number: int) -> HttpResponse:
         request,
         template_name="client/book.html",
         context={
+            "book_number": book_number,
             "book_name": gotten_book,
             "chapters_count": chapters_count,
+            "chapters": list(chapter for chapter in list(range(1, chapters_count + 1))),
         },
     )
 

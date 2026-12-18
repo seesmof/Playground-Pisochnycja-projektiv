@@ -6,7 +6,14 @@
     <title>{{ book_name}}</title>
   </head>
   <body>
+    <a href="{% url "index" %}">До всіх книг</a>
     <h1>{{ book_name }}</h1>
     <p>Містить {{ chapters_count }} розділів.</p>
+
+    <ul>
+      {% for chapter in chapters %}
+        <li><a href="{% url "chapter" book_number=book_number chapter_number=chapter %}">{{ chapter }}</a></li>
+      {% endfor %}
+    </ul>
   </body>
 </html>
