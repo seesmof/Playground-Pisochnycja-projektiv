@@ -1,15 +1,8 @@
 fn main() {
-    let age = 21;
-    let is_studying = true;
-    let rendered_is_studying = if is_studying == true {
-        "studying"
-    } else {
-        "not studying"
-    };
-    let name = "Oleh";
+    for number in ["one", "two", "three"] {
+        print!("{}, ", number);
+    }
 
-    print!("Hello. ");
-    print!("My name is {}, ", name);
-    print!("I am {} years old, and ", age);
-    println!("I am {}.", rendered_is_studying);
+    let n = 5;
+    println!("{}", n + 1);
 }
