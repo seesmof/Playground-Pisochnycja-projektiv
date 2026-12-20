@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ book_name}} {{ chapter_number }}</title>
+    <title>{{ book_name }} {{ chapter_number }}</title>
   </head>
   <body>
-    <h1>{{ book_name }} {{ chapter_number }}</h1>
+    <h1><a href="{% url "book" book_number=book_number %}">{{ book_name }}</a> {{ chapter_number }}</h1>
   </body>
 </html>
