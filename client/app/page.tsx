@@ -1,13 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 
 export default function IndexPage() {
   const [userName, setUserName] = useState<string>("");
+  const [names, setNames] = useState<string[]>([]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!userName) {
+      console.error("No name provided.");
+      return;
+    }
+
+    setNames([...names, userName]);
+    setUserName("");
+  };
 
   return (
     <div className="p-5">
-      <form className="flex gap-3">
+      <form className="flex gap-3" onSubmit={handleSubmit}>
         <input
           className="input w-full"
           type="text"
