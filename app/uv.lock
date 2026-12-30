@@ -44,11 +44,15 @@ name = "app"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "python-dateutil" },
     { name = "streamlit" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "streamlit", specifier = ">=1.69.0" }]
+requires-dist = [
+    { name = "python-dateutil", specifier = ">=4.0.0" },
+    { name = "streamlit", specifier = ">=1.69.0" },
+]
 
 [[package]]
 name = "attrs"
